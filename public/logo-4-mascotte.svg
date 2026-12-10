@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente cálido Soleil Bamako -->
+    <linearGradient id="warmSunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#78350F" />
+    </linearGradient>
+
+    <linearGradient id="goldAcc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <filter id="mascotShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Squircle base -->
+  <rect width="512" height="512" rx="120" fill="url(#warmSunGrad)" />
+
+  <circle cx="256" cy="256" r="215" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="8" />
+
+  <!-- Escena caricatura -->
+  <g filter="url(#mascotShadow)" transform="translate(10, 0)">
+    
+    <!-- Sombra suelo -->
+    <ellipse cx="250" cy="405" rx="160" ry="16" fill="#000000" fill-opacity="0.3" />
+
+    <!-- RUEDAS -->
+    <!-- Rueda trasera -->
+    <g transform="translate(130, 355)">
+      <circle cx="0" cy="0" r="46" fill="#1E293B" />
+      <circle cx="0" cy="0" r="28" fill="#CBD5E1" />
+      <circle cx="0" cy="0" r="14" fill="#0F172A" />
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+    </g>
+
+    <!-- Rueda delantera -->
+    <g transform="translate(360, 355)">
+      <circle cx="0" cy="0" r="46" fill="#1E293B" />
+      <circle cx="0" cy="0" r="28" fill="#CBD5E1" />
+      <circle cx="0" cy="0" r="14" fill="#0F172A" />
+      <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+    </g>
+
+    <!-- CHASIS DE LA MOTO -->
+    <path d="M 130 355 L 180 280 L 310 280 L 360 355" stroke="#334155" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 320 280 L 305 200" stroke="#64748B" stroke-width="12" stroke-linecap="round" />
+
+    <!-- Carrocería verde esmeralda y amarilla -->
+    <path d="M 170 290 Q 230 260 270 290 L 300 240 Q 320 200 300 210 L 220 270 Z" fill="#007A3D" />
+
+    <!-- Asientos -->
+    <path d="M 230 270 Q 260 265 285 268" stroke="#0F172A" stroke-width="14" stroke-linecap="round" />
+    <path d="M 130 270 Q 165 265 190 268" stroke="#0F172A" stroke-width="14" stroke-linecap="round" />
+
+    <!-- ============================================== -->
+    <!-- 1. CONDUCTOR CARICATURIZADO (ADELANTE) -->
+    <!-- ============================================== -->
+    <!-- Cuerpo del conductor con polo azul -->
+    <path d="M 250 270 Q 265 220 280 265 Z" fill="#1E40AF" />
+    <!-- Brazo al manillar -->
+    <path d="M 265 220 L 295 210" stroke="#1E40AF" stroke-width="10" stroke-linecap="round" />
+    <!-- Cabeza y Casco -->
+    <circle cx="265" cy="190" r="22" fill="#0F172A" /> <!-- Casco negro -->
+    <circle cx="265" cy="190" r="18" fill="#3B82F6" /> <!-- Visor -->
+    <path d="M 265 185 Q 282 188 280 198 Q 265 195 265 185 Z" fill="#FFFFFF" fill-opacity="0.5" />
+
+    <!-- ============================================== -->
+    <!-- ⭐⭐⭐ 2. EL RESPALDO DE SEPARACIÓN ⭐⭐⭐ -->
+    <!-- ============================================== -->
+    <!-- Barras altas que separan al 100% -->
+    <path d="M 205 270 L 205 110" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" />
+    <path d="M 215 270 L 215 110" stroke="#94A3B8" stroke-width="7" stroke-linecap="round" />
+    <!-- Almohadilla protectora grande y cómoda -->
+    <rect x="195" y="95" width="28" height="110" rx="14" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" />
+    <!-- Acolchado interior -->
+    <line x1="200" y1="125" x2="218" y2="125" stroke="#007A3D" stroke-width="3" stroke-linecap="round" />
+    <line x1="200" y1="150" x2="218" y2="150" stroke="#007A3D" stroke-width="3" stroke-linecap="round" />
+    <line x1="200" y1="175" x2="218" y2="175" stroke="#007A3D" stroke-width="3" stroke-linecap="round" />
+
+    <!-- ============================================== -->
+    <!-- 3. PASAJERA CÓMODA & SERENA (ATRÁS) -->
+    <!-- ============================================== -->
+    <!-- Cuerpo de la pasajera sentada con espacio holgado -->
+    <path d="M 145 270 Q 155 210 175 265 Z" fill="#047857" />
+    <!-- Velo / Hijab elegante con respeto -->
+    <circle cx="160" cy="195" r="19" fill="#065F46" />
+    <!-- Expresión serena / tranquilidad -->
+    <circle cx="165" cy="198" r="8" fill="#FCD34D" /> <!-- Rostro -->
+    <path d="M 166 198 Q 170 200 166 202" stroke="#78350F" stroke-width="1.5" fill="none" /> <!-- Ojo sereno -->
+
+    <!-- FARO Y DETALLES -->
+    <circle cx="330" cy="205" r="14" fill="#FEF08A" stroke="#D97706" stroke-width="3" />
+    <path d="M 345 200 L 415 180 L 420 230 Z" fill="#FEF08A" fill-opacity="0.3" />
+
+  </g>
+
+  <!-- TEXTO -->
+  <text x="256" y="465" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="26" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">
+    BOGNA NI KARAMA
+  </text>
+  <text x="256" y="490" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="12" fill="url(#goldAcc)" text-anchor="middle" letter-spacing="1.5">
+    ZÉRO CONTACT · 100% RESPECT
+  </text>
+</svg>

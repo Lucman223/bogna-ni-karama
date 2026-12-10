@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Gradiente de fondo del icono -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#008744" />
+      <stop offset="100%" stop-color="#005a2e" />
+    </linearGradient>
+
+    <!-- Gradiente dorado de acento -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <!-- Gradiente de carrocería moto -->
+    <linearGradient id="motoBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+
+    <!-- Gradiente del Respaldo de Separación (Dossier) -->
+    <linearGradient id="dossierGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+    
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.2" />
+    </filter>
+  </defs>
+
+  <!-- Fondo squircle estilo App Store con esquinas redondeadas -->
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="url(#bgGrad)" />
+
+  <!-- Círculo interior decorativo con brillo suave -->
+  <circle cx="256" cy="256" r="215" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="6" />
+
+  <!-- Suelo / Estela de velocidad -->
+  <path d="M 80 400 L 430 400" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="8" stroke-linecap="round" />
+  <path d="M 130 418 L 380 418" stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round" />
+  <path d="M 60 375 L 110 375" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="5" stroke-linecap="round" />
+
+  <!-- GRUPO PRINCIPAL DE LA MOTO (Caricatura amable y moderna) -->
+  <g filter="url(#dropShadow)" transform="translate(10, 0)">
+    
+    <!-- Sombra proyectada por la moto -->
+    <ellipse cx="256" cy="395" rx="160" ry="18" fill="#000000" fill-opacity="0.35" />
+
+    <!-- 1. RUEDA TRASERA -->
+    <g transform="translate(140, 340)">
+      <!-- Neumático -->
+      <circle cx="0" cy="0" r="48" fill="#1E293B" stroke="#0F172A" stroke-width="6" />
+      <!-- Llanta -->
+      <circle cx="0" cy="0" r="32" fill="#94A3B8" />
+      <circle cx="0" cy="0" r="18" fill="#E2E8F0" />
+      <circle cx="0" cy="0" r="8" fill="#0F172A" />
+      <!-- Radios -->
+      <line x1="-30" y1="0" x2="30" y2="0" stroke="#CBD5E1" stroke-width="3" />
+      <line x1="0" y1="-30" x2="0" y2="30" stroke="#CBD5E1" stroke-width="3" />
+    </g>
+
+    <!-- 2. RUEDA DELANTERA -->
+    <g transform="translate(360, 340)">
+      <!-- Neumático -->
+      <circle cx="0" cy="0" r="48" fill="#1E293B" stroke="#0F172A" stroke-width="6" />
+      <!-- Llanta -->
+      <circle cx="0" cy="0" r="32" fill="#94A3B8" />
+      <circle cx="0" cy="0" r="18" fill="#E2E8F0" />
+      <circle cx="0" cy="0" r="8" fill="#0F172A" />
+      <!-- Radios -->
+      <line x1="-30" y1="0" x2="30" y2="0" stroke="#CBD5E1" stroke-width="3" />
+      <line x1="0" y1="-30" x2="0" y2="30" stroke="#CBD5E1" stroke-width="3" />
+    </g>
+
+    <!-- 3. TUBO DE ESCAPE (CROMADO TRASERO) -->
+    <path d="M 150 355 L 90 358 Q 75 358 75 348 Q 75 338 95 340 L 170 340 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3" />
+
+    <!-- 4. CHASIS Y CARROCERÍA DE LA MOTO (Estilo Djakarta / Scooter ágil) -->
+    <!-- Horquilla delantera -->
+    <path d="M 360 340 L 320 230" stroke="#64748B" stroke-width="12" stroke-linecap="round" />
+    
+    <!-- Amortiguador trasero -->
+    <path d="M 140 340 L 180 270" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round" />
+    <path d="M 150 325 L 175 280" stroke="#DC2626" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Bloque motor -->
+    <rect x="180" y="300" width="80" height="55" rx="14" fill="#334155" />
+    <circle cx="210" cy="328" r="14" fill="#64748B" />
+
+    <!-- Carrocería central (Color Dorado / Amarillo Bamako) -->
+    <path d="M 150 270 
+             Q 210 265 240 280 
+             Q 270 295 300 260 
+             L 330 220 
+             Q 345 200 330 190 
+             L 300 195 
+             Q 250 240 210 245 
+             L 140 255 
+             Z" 
+          fill="url(#motoBody)" stroke="#B45309" stroke-width="3" />
+
+    <!-- Guardabarros delantero -->
+    <path d="M 325 305 Q 360 280 395 315" fill="none" stroke="url(#motoBody)" stroke-width="14" stroke-linecap="round" />
+
+    <!-- Guardabarros trasero -->
+    <path d="M 105 320 Q 140 285 175 305" fill="none" stroke="url(#motoBody)" stroke-width="12" stroke-linecap="round" />
+
+    <!-- 5. ASIENTO DUAL (Asiento de conductor y asiento de pasajera) -->
+    <!-- Asiento delantero -->
+    <path d="M 230 245 Q 260 240 285 243 Q 295 245 290 258 Q 255 260 225 258 Z" fill="#1E293B" />
+    <!-- Asiento trasero para la clienta -->
+    <path d="M 135 250 Q 170 246 200 248 Q 205 258 195 262 Q 160 264 130 260 Z" fill="#1E293B" />
+
+    <!-- ======================================================== -->
+    <!-- ⭐ LA GRAN INNOVACIÓN: EL RESPALDO DE SEPARACIÓN (DOSSIER) ⭐ -->
+    <!-- ======================================================== -->
+    <!-- Barra metálica vertical reforzada de anclaje -->
+    <path d="M 205 252 L 205 130" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round" filter="url(#softGlow)" />
+    <path d="M 215 252 L 215 130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Tirantes de refuerzo triangulares -->
+    <path d="M 175 255 L 210 195" stroke="#94A3B8" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Gran almohadilla del Respaldo de Separación (Acolchado ergonómico) -->
+    <g filter="url(#softGlow)">
+      <!-- Borde de realce del cojín -->
+      <rect x="195" y="115" width="28" height="95" rx="14" fill="#0F172A" />
+      <!-- Cara acolchada del respaldo -->
+      <rect x="197" y="117" width="24" height="91" rx="12" fill="url(#dossierGrad)" stroke="#475569" stroke-width="2" />
+      
+      <!-- Costuras y textura de cuero del respaldo -->
+      <line x1="200" y1="142" x2="218" y2="142" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+      <line x1="200" y1="162" x2="218" y2="162" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+      <line x1="200" y1="182" x2="218" y2="182" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Escudo verde de respeto y dignidad en el respaldo -->
+      <circle cx="209" cy="130" r="6" fill="#10B981" />
+      <path d="M 207 130 L 208.5 131.5 L 211.5 128.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <!-- 6. MANILLAR, FARO Y RETROVISORES -->
+    <!-- Manillar -->
+    <path d="M 305 200 L 290 170" stroke="#94A3B8" stroke-width="8" stroke-linecap="round" />
+    <circle cx="288" cy="167" r="7" fill="#0F172A" /> <!-- Puño -->
+    
+    <!-- Retrovisor simpático -->
+    <path d="M 295 178 L 285 145" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+    <circle cx="283" cy="142" r="9" fill="#0284C7" stroke="#E2E8F0" stroke-width="2.5" />
+
+    <!-- Cúpula y Faro Delantero luminoso -->
+    <path d="M 320 200 Q 345 190 355 205 Q 360 215 350 225 Z" fill="url(#motoBody)" />
+    <!-- Faro grande caricaturesco con brillo -->
+    <path d="M 345 205 Q 365 210 365 220 Q 360 230 340 225 Z" fill="#FEF08A" stroke="#F59E0B" stroke-width="3" />
+    
+    <!-- Haz de luz del faro -->
+    <path d="M 365 212 L 440 190 L 445 240 L 365 224 Z" fill="#FEF08A" fill-opacity="0.3" />
+
+    <!-- Matrícula estilo Bamako (BKO) pequeña y simpática -->
+    <g transform="translate(90, 295)">
+      <rect x="0" y="0" width="34" height="20" rx="4" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" />
+      <text x="17" y="14" font-family="Arial, sans-serif" font-weight="900" font-size="8" fill="#0F172A" text-anchor="middle">BKO</text>
+    </g>
+
+  </g>
+
+  <!-- TEXTO INFERIOR DEL LOGO / IDENTIDAD -->
+  <text x="256" y="468" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">
+    BOGNA NI KARAMA
+  </text>
+  <text x="256" y="492" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="12" fill="#FCD34D" text-anchor="middle" letter-spacing="1.5">
+    MOTO TAXI · SÉPARATION &amp; RESPECT
+  </text>
+</svg>
