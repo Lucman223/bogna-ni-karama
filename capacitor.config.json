@@ -1,0 +1,9 @@
+{
+  "appId": "ml.bognanikarama.app",
+  "appName": "Bogna Ni Karama",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

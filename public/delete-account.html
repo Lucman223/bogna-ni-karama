@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppression de Compte et Données — Bogna Ni Karama</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #064E3B; background: #f4fbf8; margin: 0; padding: 24px 16px; }
+    .card { max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #ccfbf1; border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 12px rgba(6,78,59,0.06); }
+    h1 { font-size: 22px; margin-top: 0; color: #b91c1c; }
+    p, li { font-size: 14px; color: #334155; }
+    .box { background: #fff5f5; border: 1px solid #fecaca; border-radius: 12px; padding: 16px; margin-top: 16px; }
+    input { width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; margin: 10px 0; }
+    button { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #dc2626; color: white; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .ok { background: #dcfce7; color: #166534; padding: 12px; border-radius: 10px; font-weight: 700; margin-top: 12px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Suppression de compte et des données</h1>
+    <p>
+      Vous utilisez l'application <strong>Bogna Ni Karama</strong> (<code>ml.bognanikarama.app</code>) et souhaitez supprimer
+      définitivement votre fiche chauffeur et toutes vos données personnelles associées (nom, numéro de téléphone, quartier, moto) ?
+    </p>
+    <ul>
+      <li><strong>Méthode 1 (dans l'app) :</strong> Ouvrez l'onglet <em>Sécurité</em> puis remplissez le formulaire de suppression.</li>
+      <li><strong>Méthode 2 (formulaire web / WhatsApp) :</strong> Indiquez votre numéro ci-dessous pour envoyer une demande immédiate à notre centrale.</li>
+    </ul>
+
+    <div class="box">
+      <label for="tel"><strong>Votre numéro de téléphone enregistré :</strong></label>
+      <input id="tel" type="tel" placeholder="Ex : 76 12 34 56" />
+      <button type="button" onclick="demanderSuppression()">Demander la suppression définitive</button>
+      <div id="ok" class="ok">
+        Demande préparée. Vous allez être redirigé vers la ligne officielle Bogna Ni Karama pour confirmation immédiate (traitement sous 24h).
+      </div>
+    </div>
+
+    <p style="margin-top:18px;font-size:12px;color:#64748b;">
+      Données supprimées : fiche conducteur, numéro de téléphone, immatriculation et historique associé.
+      <br />Voir aussi : <a href="./privacy.html" style="color:#0F766E;">Politique de Confidentialité</a>.
+    </p>
+  </div>
+  <script>
+    function demanderSuppression() {
+      var tel = document.getElementById('tel').value.trim();
+      if (!tel) { alert('Veuillez saisir votre numéro de téléphone.'); return; }
+      document.getElementById('ok').style.display = 'block';
+      var msg = encodeURIComponent('Bonjour Bogna Ni Karama, je demande la suppression définitive de mon compte et de mes données personnelles associées au numéro : ' + tel);
+      window.open('https://wa.me/22312345678?text=' + msg, '_blank');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bogna Ni Karama</string>
+    <string name="title_activity_main">Bogna Ni Karama</string>
+    <string name="package_name">ml.bognanikarama.app</string>
+    <string name="custom_url_scheme">ml.bognanikarama.app</string>
+</resources>
