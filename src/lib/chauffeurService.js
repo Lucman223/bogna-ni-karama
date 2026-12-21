@@ -7,8 +7,10 @@
 
 import { supabase, isSupabaseConnected } from './supabase.js'
 import { DEMO_CHAUFFEURS } from './data.js'
+import { sauverPhotos, effacerPhotos, dataUrlVersBlob } from './photos.js'
 
 const LOCAL_STORAGE_KEY = 'bogna_chauffeurs_v2'
+const BUCKET_DOSSIERS = 'dossiers-chauffeurs'
 
 function getLocalChauffeurs() {
   try {
@@ -122,6 +124,12 @@ export async function inscrireChauffeur(datos) {
 export async function supprimerDonneesUtilisateur(telOuId) {
   if (isSupabaseConnected()) {
     try {
+      const { data: lignes } = await supabase
+        .from('chauffeurs')
+        .select('numero_dossier, photos')
+        .or(`id.eq.${telOuId},tel.ilike.%${telOuId}%`)
+      const chemins = (lignes || []).flatMap((l) => Object.values(l.photos || {}))
+      if (chemins.length) await supabase.storage.from(BUCKET_DOSSIERS).remove(chemins)
       await supabase
         .from('chauffeurs')
         .delete()
@@ -132,8 +140,106 @@ export async function supprimerDonneesUtilisateur(telOuId) {
   }
 
   const actuales = getLocalChauffeurs()
+  const aSupprimer = actuales.filter(c => c.id === telOuId || c.tel.includes(telOuId))
+  for (const c of aSupprimer) {
+    if (c.numero_dossier) await effacerPhotos(`dossier:${c.numero_dossier}`)
+  }
   const filtrados = actuales.filter(c => c.id !== telOuId && !c.tel.includes(telOuId))
   saveLocalChauffeurs(filtrados)
 
   return { success: true }
+}
+
+/* ============================================================
+   Dossier d'inscription complet (formulaire par étapes)
+   ============================================================ */
+
+
+
+/** Génère un numéro de dossier lisible : BNK-251221-4821 */
+export function nouveauNumeroDossier() {
+  const d = new Date()
+  const date = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
+  const alea = Math.floor(1000 + Math.random() * 9000)
+  return `BNK-${date}-${alea}`
+}
+
+/**
+ * Dépose un dossier chauffeur : données + photos.
+ * Avec Supabase : photos dans le bucket privé « dossiers-chauffeurs »,
+ * ligne dans la table « chauffeurs ». Sans Supabase : tout reste sur le téléphone.
+ */
+export async function deposerDossier(dossier, photos) {
+  const numero = nouveauNumeroDossier()
+  const ligne = {
+    id: 'ch_' + Date.now(),
+    numero_dossier: numero,
+    nom: `${dossier.prenoms.trim()} ${dossier.nom.trim()}`.trim(),
+    prenoms: dossier.prenoms.trim(),
+    nom_famille: dossier.nom.trim(),
+    tel: dossier.tel.trim(),
+    nina: dossier.nina.trim() || null,
+    zone: dossier.zone,
+    experience: Number(dossier.experience) || 0,
+    moto: dossier.motoLibelle,
+    moto_id: dossier.motoId,
+    annee_moto: dossier.annee || null,
+    immat: dossier.immat.trim() || 'En cours',
+    dossier: dossier.dejaEquipe === 'oui',
+    pose_zone: dossier.dejaEquipe === 'oui' ? null : dossier.poseZone,
+    pose_creneau: dossier.dejaEquipe === 'oui' ? null : dossier.poseCreneau,
+    statut: 'en_attente',
+    note: 5.0,
+    courses: 0,
+    photos: {},
+    created_at: new Date().toISOString(),
+  }
+
+  if (isSupabaseConnected()) {
+    try {
+      for (const [cle, dataUrl] of Object.entries(photos)) {
+        if (!dataUrl) continue
+        const chemin = `${numero}/${cle}.jpg`
+        const { error } = await supabase.storage
+          .from(BUCKET_DOSSIERS)
+          .upload(chemin, dataUrlVersBlob(dataUrl), { contentType: 'image/jpeg', upsert: true })
+        if (error) throw error
+        ligne.photos[cle] = chemin
+      }
+      const { data, error } = await supabase.from('chauffeurs').insert([ligne]).select().single()
+      if (error) throw error
+      return { success: true, numero, chauffeur: data }
+    } catch (err) {
+      console.warn('Envoi Supabase impossible, dossier gardé sur le téléphone :', err)
+    }
+  }
+
+  /* Mode local : photos dans IndexedDB, fiche dans localStorage */
+  await sauverPhotos(`dossier:${numero}`, photos)
+  ligne.photos = Object.fromEntries(Object.keys(photos).filter((k) => photos[k]).map((k) => [k, `local:${numero}/${k}`]))
+  ligne.photoChauffeurLocale = photos.chauffeur || null
+  saveLocalChauffeurs([ligne, ...getLocalChauffeurs()])
+  return { success: true, numero, chauffeur: ligne }
+}
+
+/** Retrouve l'état d'un dossier par son numéro (et le téléphone pour plus de sécurité). */
+export async function suivreDossier(numero, tel) {
+  const num = (numero || '').trim().toUpperCase()
+  const chiffres = (tel || '').replace(/\D/g, '')
+  if (!num) return null
+
+  if (isSupabaseConnected()) {
+    try {
+      const { data, error } = await supabase.rpc('suivre_dossier', { p_numero: num, p_tel: chiffres })
+      if (!error && data && data.length) return data[0]
+      if (!error) return null
+    } catch (err) {
+      console.warn('Suivi Supabase impossible :', err)
+    }
+  }
+
+  const trouve = getLocalChauffeurs().find((c) => (c.numero_dossier || '').toUpperCase() === num)
+  if (!trouve) return null
+  if (chiffres && !trouve.tel.replace(/\D/g, '').endsWith(chiffres.slice(-8))) return null
+  return trouve
 }

@@ -20,10 +20,10 @@ call gradlew.bat bundleRelease assembleRelease || goto :err
 cd ..
 echo.
 echo === 3/3 Copie dans releases ===
-copy /Y "android\app\build\outputs\bundle\release\app-release.aab" "releases\bogna-ni-karama-v1.1.aab" || goto :err
-if exist "android\app\build\outputs\apk\release\app-release.apk" copy /Y "android\app\build\outputs\apk\release\app-release.apk" "releases\bogna-ni-karama-v1.1-test.apk"
+copy /Y "android\app\build\outputs\bundle\release\app-release.aab" "releases\bogna-ni-karama-v1.2.aab" || goto :err
+if exist "android\app\build\outputs\apk\release\app-release.apk" copy /Y "android\app\build\outputs\apk\release\app-release.apk" "releases\bogna-ni-karama-v1.2-test.apk"
 echo.
-echo ===== COMPILATION OK : releases\bogna-ni-karama-v1.1.aab =====
+echo ===== COMPILATION OK : releases\bogna-ni-karama-v1.2.aab =====
 exit /b 0
 :err
 echo.

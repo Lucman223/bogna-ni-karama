@@ -11,9 +11,9 @@ import {
 } from './lib/data.js'
 import {
   listerChauffeurs,
-  inscrireChauffeur,
   supprimerDonneesUtilisateur,
 } from './lib/chauffeurService.js'
+import InscriptionChauffeur from './components/InscriptionChauffeur.jsx'
 
 export default function App() {
   const [onglet, setOnglet] = useState('commander') // commander | chauffeurs | rejoindre | securite
@@ -42,15 +42,6 @@ export default function App() {
   const [filtreZone, setFiltreZone] = useState('Tous')
   const [recherche, setRecherche] = useState('')
   const [loadingChauffeurs, setLoadingChauffeurs] = useState(false)
-
-  /* Estado del formulario de inscripción */
-  const [formNom, setFormNom] = useState('')
-  const [formTel, setFormTel] = useState('')
-  const [formZone, setFormZone] = useState(ZONES[0])
-  const [formMoto, setFormMoto] = useState('Djakarta 125')
-  const [formImmat, setFormImmat] = useState('')
-  const [formInscritMsg, setFormInscritMsg] = useState('')
-  const [formErrorMsg, setFormErrorMsg] = useState('')
 
   /* Estado de eliminación de cuenta (Google Play) */
   const [deleteTel, setDeleteTel] = useState('')
@@ -189,28 +180,6 @@ export default function App() {
     } else {
       setAudioError('Partage direct indisponible. Ouvrez WhatsApp ci-dessous et maintenez le bouton micro 🎙️.')
     }
-  }
-
-  /* Manejo de inscripción de conductor */
-  async function handleInscription(e) {
-    e.preventDefault()
-    setFormErrorMsg('')
-    setFormInscritMsg('')
-    if (!formNom.trim() || !formTel.trim()) {
-      setFormErrorMsg('Veuillez remplir votre nom et votre numéro de téléphone.')
-      return
-    }
-    await inscrireChauffeur({
-      nom: formNom,
-      tel: formTel,
-      zone: formZone,
-      moto: formMoto,
-      immat: formImmat,
-    })
-    setFormInscritMsg('✅ Votre demande a été enregistrée ! Notre équipe vous contactera pour la pose du dossier de séparation.')
-    setFormNom('')
-    setFormTel('')
-    setFormImmat('')
   }
 
   /* Manejo de eliminación de datos (Google Play Compliance) */
@@ -516,7 +485,11 @@ export default function App() {
               chauffeurs.map((ch) => (
                 <div key={ch.id} className="driver-card">
                   <div className="driver-info">
-                    <div className="driver-avatar">{initiales(ch.nom)}</div>
+                    {ch.photoChauffeurLocale || ch.photo_url ? (
+                      <img className="driver-avatar" src={ch.photoChauffeurLocale || ch.photo_url} alt="" style={{ objectFit: 'cover', padding: 0 }} />
+                    ) : (
+                      <div className="driver-avatar">{initiales(ch.nom)}</div>
+                    )}
                     <div>
                       <div className="driver-name">{ch.nom}</div>
                       <div className="driver-meta">
@@ -558,107 +531,7 @@ export default function App() {
         )}
 
         {/* PESTAÑA: REJOINDRE */}
-        {onglet === 'rejoindre' && (
-          <div className="order-section">
-            <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-main)', marginBottom: '4px' }}>
-              Devenir Chauffeur Bogna Ni Karama
-            </h2>
-            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '16px' }}>
-              Équipez votre moto du dossier de séparation officiel et recevez plus de courses respectueuses.
-            </p>
-
-            {formInscritMsg && (
-              <div style={{ background: '#dcfce7', color: '#166534', padding: '12px', borderRadius: '8px', marginBottom: '14px', fontSize: '13px', fontWeight: 600 }}>
-                {formInscritMsg}
-              </div>
-            )}
-
-            {formErrorMsg && (
-              <div style={{ background: '#fee2e2', color: '#b91c1c', padding: '12px', borderRadius: '8px', marginBottom: '14px', fontSize: '13px', fontWeight: 600 }}>
-                {formErrorMsg}
-              </div>
-            )}
-
-            <form onSubmit={handleInscription}>
-              <div className="form-group">
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Nom et Prénom :</label>
-                <input
-                  type="text"
-                  required
-                  className="input-custom"
-                  placeholder="Ex : Moussa Traoré"
-                  value={formNom}
-                  onChange={(e) => setFormNom(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Numéro de Téléphone (Orange ou Moov) :</label>
-                <input
-                  type="tel"
-                  required
-                  className="input-custom"
-                  placeholder="Ex : 76 12 34 56"
-                  value={formTel}
-                  onChange={(e) => setFormTel(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Votre quartier principal :</label>
-                <select
-                  className="select-custom"
-                  value={formZone}
-                  onChange={(e) => setFormZone(e.target.value)}
-                >
-                  {ZONES.map((z) => (
-                    <option key={z} value={z}>{z}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="form-group">
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Modèle de la Moto :</label>
-                <input
-                  type="text"
-                  className="input-custom"
-                  placeholder="Ex : Djakarta 125, Sanili, Apsonic..."
-                  value={formMoto}
-                  onChange={(e) => setFormMoto(e.target.value)}
-                />
-              </div>
-
-              <div className="form-group">
-                <label style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>Immatriculation (si disponible) :</label>
-                <input
-                  type="text"
-                  className="input-custom"
-                  placeholder="Ex : BKO 1234 MC"
-                  value={formImmat}
-                  onChange={(e) => setFormImmat(e.target.value)}
-                />
-              </div>
-
-              <button
-                type="submit"
-                style={{
-                  width: '100%',
-                  padding: '14px',
-                  background: 'var(--primary)',
-                  color: 'white',
-                  border: 'none',
-                  borderRadius: 'var(--radius-md)',
-                  fontWeight: 800,
-                  fontSize: '15px',
-                  cursor: 'pointer',
-                  marginTop: '10px',
-                }}
-              >
-                Valider mon inscription
-              </button>
-            </form>
-          </div>
-        )}
+        {onglet === 'rejoindre' && <InscriptionChauffeur />}
 
         {/* PESTAÑA: SÉCURITÉ & GOOGLE PLAY COMPLIANCE */}
         {onglet === 'securite' && (
